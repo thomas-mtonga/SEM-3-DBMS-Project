@@ -1,0 +1,1680 @@
+/* ============================================================
+   Love Sunday Registration System
+   File: css/style.css
+   Description: Main stylesheet for the entire frontend.
+                Color scheme: White base, Deep Red + Gold accents
+                Style: Minimalistic, elegant, refined
+   ============================================================ */
+
+/* ============================================================
+   1. GOOGLE FONTS IMPORT
+   - Cormorant Garamond: elegant serif for headings/display
+   - Jost: clean, modern sans-serif for body text
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500;600&display=swap');
+/* ============================================================
+   2. CSS VARIABLES
+   Central place to manage colors, fonts, and spacing.
+   Change a value here and it updates everywhere.
+   ============================================================ */
+:root {
+    /* -- Brand Colors -- */
+    --red-deep:       #8B0000;    /* Deep crimson - primary brand color */
+    --red-mid:        #A52020;    /* Mid red - hover states */
+    --red-light:      #F9ECEC;    /* Light red - subtle backgrounds */
+    --gold:           #C9A84C;    /* Rich gold - accent color */
+    --gold-light:     #F5EDD6;    /* Light gold - subtle backgrounds */
+    --gold-dark:      #9A7A2E;    /* Dark gold - text on light gold bg */
+
+    /* -- Neutral Colors -- */
+    --white:          #FFFFFF;
+    --off-white:      #FAFAF8;    /* Slightly warm white for page bg */
+    --black:          #1A1A1A;    /* Soft black for body text */
+    --gray-dark:      #444444;    /* Dark gray for secondary text */
+    --gray-mid:       #888888;    /* Mid gray for muted text */
+    --gray-light:     #E8E8E8;    /* Light gray for borders/dividers */
+    --gray-bg:        #F4F4F2;    /* Very light gray for section bg */
+
+    /* -- Feedback Colors -- */
+    --success:        #2E7D32;    /* Green for success messages */
+    --success-bg:     #EDF7EE;    /* Light green background */
+    --error:          #C62828;    /* Red for error messages */
+    --error-bg:       #FDECEA;    /* Light red background */
+
+    /* -- Typography -- */
+    --font-display:   'Cormorant Garamond', Georgia, serif;  /* Headings */
+    --font-body:      'Jost', 'Segoe UI', sans-serif;        /* Body text */
+
+    /* -- Spacing -- */
+    --section-padding: 100px 0;   /* Vertical padding for sections */
+    --container-width: 1180px;    /* Max width for content */
+
+    /* -- Borders & Radius -- */
+    --radius-sm:      4px;
+    --radius-md:      8px;
+    --radius-lg:      16px;
+    --border-color:   rgba(0, 0, 0, 0.08);
+
+    /* -- Transitions -- */
+    --transition:     all 0.3s ease;
+}
+
+/* ============================================================
+   3. RESET & BASE STYLES
+   Remove browser default styles for consistency
+   ============================================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    /* Smooth scrolling when navbar links are clicked */
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-body);
+    font-weight: 400;
+    color: var(--black);
+    background-color: var(--off-white);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+/* ============================================================
+   4. UTILITY CLASSES
+   Reusable helper classes
+   ============================================================ */
+
+/* Container: centers content and limits max width */
+.container {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+
+/* Section padding */
+.section {
+    padding: var(--section-padding);
+}
+
+/* Alternate section background */
+.section--alt {
+    background-color: var(--gray-bg);
+}
+
+/* Section header block */
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-header__label {
+    /* Small uppercase label above heading */
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.section-header__title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    color: var(--black);
+    line-height: 1.2;
+}
+
+.section-header__title span {
+    /* Highlight a word in the title with red */
+    color: var(--red-deep);
+    font-style: italic;
+}
+
+.section-header__divider {
+    /* Gold decorative line under section titles */
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), var(--red-deep));
+    margin: 20px auto 0;
+    border: none;
+}
+
+/* ============================================================
+   5. NAVBAR
+   Sticky top navigation bar
+   ============================================================ */
+.navbar {
+    position: fixed;          /* Stays at top when scrolling */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 20px 0;
+    background-color: black;
+    transition: var(--transition);
+}
+
+/* Navbar scrolled state - added via JavaScript */
+.navbar.scrolled {
+    background-color: var(--white);
+    padding: 14px 0;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+}
+
+.navbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo area */
+.navbar__logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.navbar__logo-img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+
+.navbar__logo-text {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.2;
+    transition: var(--transition);
+}
+
+/* When scrolled, logo text turns dark */
+.navbar.scrolled .navbar__logo-text {
+    color: var(--black);
+}
+
+/* Navigation links */
+.navbar__links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.navbar__link {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    transition: var(--transition);
+}
+
+.navbar__link:hover {
+    color: var(--gold);
+}
+
+/* When scrolled, nav links turn dark */
+.navbar.scrolled .navbar__link {
+    color: var(--gray-dark);
+}
+
+.navbar.scrolled .navbar__link:hover {
+    color: var(--red-deep);
+}
+
+/* Register CTA button in navbar */
+.navbar__cta {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white) !important;
+    background-color: var(--red-deep);
+    padding: 10px 24px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.navbar__cta:hover {
+    background-color: var(--red-mid);
+    color: var(--white) !important;
+}
+
+/* Mobile menu toggle button (hidden on desktop) */
+.navbar__toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+}
+
+.navbar__toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: var(--white);
+    transition: var(--transition);
+}
+
+.navbar.scrolled .navbar__toggle span {
+    background-color: var(--black);
+}
+
+/* ============================================================
+   6. HERO SECTION
+   Full-screen opening section with quote
+   ============================================================ */
+.hero {
+    position: relative;
+    min-height: 100vh;          /* Full screen height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+
+    /* Deep gradient background - dark red to near black */
+    background: linear-gradient(
+        135deg,
+        #1a0000 0%,
+        #3d0000 40%,
+        #1a0000 100%
+    );
+}
+
+/* Gold geometric decorative pattern overlay */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 40px,
+            rgba(201, 168, 76, 0.04) 40px,
+            rgba(201, 168, 76, 0.04) 41px
+        );
+    pointer-events: none;
+}
+
+/* Gold border lines at top and bottom of hero */
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+
+.hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: 860px;
+    padding: 0 20px;
+}
+
+/* Small gold label above the quote */
+.hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+}
+
+/* Decorative lines on each side of eyebrow text */
+.hero__eyebrow::before,
+.hero__eyebrow::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background-color: var(--gold);
+    opacity: 0.6;
+}
+
+/* The main quote text */
+.hero__quote {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 600;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 24px;
+}
+
+/* The gold accent word in the quote */
+.hero__quote--accent {
+    color: var(--gold);
+    display: block;
+}
+
+/* Subtitle below the quote */
+.hero__subtitle {
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.65);
+    letter-spacing: 0.05em;
+    margin-bottom: 48px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Hero CTA button */
+.hero__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    background-color: var(--red-deep);
+    border: 1px solid var(--red-deep);
+    padding: 16px 40px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.hero__btn:hover {
+    background-color: transparent;
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+/* Arrow icon in button */
+.hero__btn svg {
+    transition: transform 0.3s ease;
+}
+
+.hero__btn:hover svg {
+    transform: translateX(4px);
+}
+
+/* Scroll indicator at bottom of hero */
+.hero__scroll {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+}
+
+/* Scroll down bouncing animation */
+@keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(6px); }
+}
+
+/* ============================================================
+   7. ABOUT SECTION
+   Brief overview of the event
+   ============================================================ */
+.about {
+    padding: var(--section-padding);
+    background-color: var(--white);
+}
+
+.about__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+/* Left: text content */
+.about__text {
+    color: var(--gray-dark);
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+/* Hosts block */
+.about__hosts {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--gray-light);
+}
+
+.about__hosts-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+}
+
+.about__host {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+/* Circular host avatar */
+.about__host-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--red-light);
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--red-deep);
+    flex-shrink: 0;
+}
+
+.about__host-name {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--black);
+}
+
+.about__host-title {
+    font-size: 0.8rem;
+    color: var(--gray-mid);
+}
+
+/* Right: church branding card */
+.about__card {
+    background-color: var(--off-white);
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius-lg);
+    padding: 48px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Gold corner accent on card */
+.about__card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--gold), var(--red-deep), var(--gold));
+}
+
+.about__church-logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin: 0 auto 20px;
+}
+.about__church-name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 12px;
+}
+
+.about__church-desc {
+    font-size: 0.9rem;
+    color: var(--gray-mid);
+    line-height: 1.7;
+}
+
+/* ============================================================
+   8. EVENT DETAILS SECTION
+   Flyer + event info cards + countdown timer
+   ============================================================ */
+.event-details {
+    padding: var(--section-padding);
+    background-color: var(--gray-bg);
+}
+
+/* Two-column layout: info left, flyer right */
+.event-details__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+    margin-bottom: 80px;
+}
+
+/* Individual info card */
+.event-info-card {
+    background-color: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 16px;
+    transition: var(--transition);
+}
+
+.event-info-card:hover {
+    box-shadow: 0 4px 20px rgba(139, 0, 0, 0.08);
+    border-color: rgba(139, 0, 0, 0.15);
+}
+
+/* Icon circle on info card */
+.event-info-card__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background-color: var(--red-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--red-deep);
+    font-size: 1.3rem;
+}
+
+.event-info-card__label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 4px;
+}
+
+.event-info-card__value {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--black);
+    line-height: 1.3;
+}
+
+.event-info-card__sub {
+    font-size: 0.82rem;
+    color: var(--gray-mid);
+    margin-top: 2px;
+}
+
+/* Free badge */
+.badge--free {
+    display: inline-block;
+    background-color: var(--gold-light);
+    color: var(--gold-dark);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-top: 6px;
+}
+
+/* Flyer image container */
+.event-flyer {
+    position: sticky;          /* Sticks while scrolling past cards */
+    top: 100px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
+}
+
+.event-flyer img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ============================================================
+   9. COUNTDOWN TIMER
+   Counts down to event date
+   ============================================================ */
+.countdown {
+    text-align: center;
+    padding: 60px 0 0;
+    border-top: 1px solid var(--gray-light);
+}
+
+.countdown__label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+}
+
+.countdown__grid {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+/* Individual countdown unit block */
+.countdown__unit {
+    text-align: center;
+    min-width: 100px;
+}
+
+.countdown__number {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    font-weight: 700;
+    color: var(--red-deep);
+    line-height: 1;
+    display: block;
+}
+
+.countdown__text {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    margin-top: 8px;
+    display: block;
+}
+
+/* Colon separator between units */
+.countdown__separator {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    color: var(--gold);
+    line-height: 1;
+    padding-top: 8px;
+    opacity: 0.5;
+}
+
+/* Event passed message */
+.countdown__ended {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-style: italic;
+    color: var(--gray-mid);
+}
+
+/* ============================================================
+   10. REGISTRATION SECTION
+   The registration form
+   ============================================================ */
+.registration {
+    padding: var(--section-padding);
+    background-color: var(--white);
+}
+
+/* Centered form container */
+.registration__wrapper {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+/* Form card */
+.registration__card {
+    background-color: var(--off-white);
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius-lg);
+    padding: 52px 48px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Red top border on form card */
+.registration__card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--red-deep), var(--gold), var(--red-deep));
+}
+
+/* Pickup info notice at top of form */
+.registration__notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background-color: var(--gold-light);
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    margin-bottom: 36px;
+    font-size: 0.88rem;
+    color: var(--gold-dark);
+    line-height: 1.6;
+}
+
+.registration__notice strong {
+    color: var(--black);
+}
+
+/* Two-column form grid */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Full-width form field (spans both columns) */
+.form-grid .form-group--full {
+    grid-column: 1 / -1;
+}
+
+/* Individual form group */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-dark);
+}
+
+/* Required asterisk */
+.form-label span {
+    color: var(--red-deep);
+    margin-left: 2px;
+}
+
+/* Form inputs, selects */
+.form-input,
+.form-select {
+    width: 100%;
+    height: 50px;
+    padding: 0 16px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--black);
+    background-color: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius-md);
+    outline: none;
+    transition: var(--transition);
+    appearance: none;           /* Remove default browser styling */
+    -webkit-appearance: none;
+}
+
+.form-input:focus,
+.form-select:focus {
+    border-color: var(--red-deep);
+    box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.08);
+}
+
+.form-input::placeholder {
+    color: var(--gray-mid);
+    font-weight: 300;
+}
+
+/* Custom dropdown arrow for select */
+.form-select-wrapper {
+    position: relative;
+}
+
+.form-select-wrapper::after {
+    content: '';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid var(--gray-mid);
+    pointer-events: none;   /* Don't block clicks */
+}
+
+/* Gender radio button group */
+.gender-group {
+    display: flex;
+    gap: 12px;
+}
+
+.gender-option {
+    flex: 1;
+    position: relative;
+}
+
+/* Hide default radio input */
+.gender-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* Custom styled radio button card */
+.gender-option__label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 50px;
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius-md);
+    background-color: var(--white);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--gray-dark);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.gender-option__label:hover {
+    border-color: var(--red-deep);
+    color: var(--red-deep);
+}
+
+/* Selected gender option style */
+.gender-option input[type="radio"]:checked + .gender-option__label {
+    border-color: var(--red-deep);
+    background-color: var(--red-light);
+    color: var(--red-deep);
+    font-weight: 600;
+}
+
+/* Form error message */
+.form-error {
+    font-size: 0.78rem;
+    color: var(--error);
+    margin-top: 4px;
+    display: none;          /* Shown via JavaScript when validation fails */
+}
+
+.form-error.visible {
+    display: block;
+}
+
+/* Form submit button */
+.form-submit {
+    width: 100%;
+    height: 56px;
+    margin-top: 32px;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    background-color: var(--red-deep);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.form-submit:hover {
+    background-color: var(--red-mid);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(139, 0, 0, 0.25);
+}
+
+.form-submit:active {
+    transform: translateY(0);
+}
+
+/* Loading state for submit button */
+.form-submit.loading {
+    opacity: 0.7;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Registration closed message */
+.registration__closed {
+    text-align: center;
+    padding: 60px 40px;
+}
+
+.registration__closed-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: var(--gray-mid);
+}
+
+.registration__closed h3 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 12px;
+}
+
+.registration__closed p {
+    color: var(--gray-mid);
+    font-size: 0.95rem;
+}
+
+/* Success message after form submission */
+.form-success {
+    display: none;              /* Shown by PHP/JS after successful submit */
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.form-success.visible {
+    display: block;
+}
+
+.form-success__icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background-color: var(--success-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    color: var(--success);
+    font-size: 2rem;
+}
+
+.form-success h3 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 12px;
+}
+
+.form-success p {
+    color: var(--gray-mid);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* ============================================================
+   11. FOOTER
+   Page footer with church info and links
+   ============================================================ */
+.footer {
+    background-color: #0D0000;      /* Very dark red-black */
+    color: rgba(255, 255, 255, 0.6);
+    padding: 64px 0 32px;
+}
+
+/* Gold top border on footer */
+.footer::before {
+    content: '';
+    display: block;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin-bottom: 64px;
+}
+
+.footer__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 48px;
+}
+
+/* Church info column */
+.footer__church-name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 12px;
+}
+
+.footer__tagline {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.45);
+    margin-bottom: 24px;
+    max-width: 280px;
+}
+
+/* Social media icons */
+.footer__social {
+    display: flex;
+    gap: 12px;
+}
+
+.footer__social-link {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.footer__social-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+/* Footer columns */
+.footer__col-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.footer__col-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer__col-link {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.45);
+    transition: var(--transition);
+}
+
+.footer__col-link:hover {
+    color: var(--white);
+}
+
+/* Footer bottom bar */
+.footer__bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.25);
+}
+
+/* Live stream notice in footer */
+.footer__livestream {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* Pulsing live dot */
+.footer__live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--red-deep);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.5; transform: scale(1.3); }
+}
+
+/* ============================================================
+   12. ADMIN STYLES
+   Shared styles for admin login and dashboard pages
+   ============================================================ */
+
+/* Admin page body */
+.admin-body {
+    background-color: var(--gray-bg);
+    min-height: 100vh;
+    font-family: var(--font-body);
+}
+
+/* Admin top navbar */
+.admin-nav {
+    background-color: var(--white);
+    border-bottom: 1px solid var(--gray-light);
+    padding: 0 32px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.admin-nav__brand {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--black);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-nav__brand-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--red-deep);
+}
+
+.admin-nav__user {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.85rem;
+    color: var(--gray-dark);
+}
+
+.admin-nav__logout {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--red-deep);
+    padding: 6px 16px;
+    border: 1px solid var(--red-deep);
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.admin-nav__logout:hover {
+    background-color: var(--red-deep);
+    color: var(--white);
+}
+
+/* Admin main content area */
+.admin-main {
+    padding: 40px 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Admin page title */
+.admin-title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 8px;
+}
+
+.admin-subtitle {
+    font-size: 0.85rem;
+    color: var(--gray-mid);
+    margin-bottom: 32px;
+}
+
+/* Stat cards row */
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.stat-card {
+    background-color: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+}
+
+.stat-card__label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    margin-bottom: 8px;
+}
+
+.stat-card__value {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--red-deep);
+    line-height: 1;
+}
+
+.stat-card__sub {
+    font-size: 0.78rem;
+    color: var(--gray-mid);
+    margin-top: 6px;
+}
+
+/* Admin toolbar (search + filter + export) */
+.admin-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.admin-search {
+    flex: 1;
+    min-width: 200px;
+    height: 42px;
+    padding: 0 16px;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius-md);
+    outline: none;
+    background-color: var(--white);
+    transition: var(--transition);
+}
+
+.admin-search:focus {
+    border-color: var(--red-deep);
+}
+
+.admin-filter {
+    height: 42px;
+    padding: 0 14px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius-md);
+    outline: none;
+    background-color: var(--white);
+    cursor: pointer;
+}
+
+/* Admin action buttons */
+.btn {
+    height: 42px;
+    padding: 0 20px;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    white-space: nowrap;
+}
+
+.btn--primary {
+    background-color: var(--red-deep);
+    color: var(--white);
+}
+
+.btn--primary:hover {
+    background-color: var(--red-mid);
+}
+
+.btn--outline {
+    background-color: var(--white);
+    color: var(--gray-dark);
+    border: 1px solid var(--gray-light);
+}
+
+.btn--outline:hover {
+    border-color: var(--red-deep);
+    color: var(--red-deep);
+}
+
+.btn--danger {
+    background-color: transparent;
+    color: var(--error);
+    border: 1px solid rgba(198, 40, 40, 0.2);
+    height: 34px;
+    padding: 0 14px;
+    font-size: 0.78rem;
+}
+
+.btn--danger:hover {
+    background-color: var(--error-bg);
+}
+
+/* Admin table */
+.admin-table-wrapper {
+    background-color: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+.admin-table thead {
+    background-color: var(--gray-bg);
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.admin-table th {
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    white-space: nowrap;
+}
+
+.admin-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--gray-dark);
+    vertical-align: middle;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-table tbody tr:hover {
+    background-color: var(--red-light);
+}
+
+/* Gender badge in table */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.badge--male {
+    background-color: #EBF3FB;
+    color: #1A5C9A;
+}
+
+.badge--female {
+    background-color: #FBEAF0;
+    color: #99224E;
+}
+
+/* Admin login page */
+.admin-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--off-white);
+    padding: 40px 20px;
+}
+
+.admin-login__card {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius-lg);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.admin-login__card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--red-deep), var(--gold));
+}
+
+.admin-login__title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.admin-login__subtitle {
+    font-size: 0.85rem;
+    color: var(--gray-mid);
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+/* Alert messages (login error, success, etc.) */
+.alert {
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.alert--error {
+    background-color: var(--error-bg);
+    color: var(--error);
+    border: 1px solid rgba(198, 40, 40, 0.2);
+}
+
+.alert--success {
+    background-color: var(--success-bg);
+    color: var(--success);
+    border: 1px solid rgba(46, 125, 50, 0.2);
+}
+
+/* ============================================================
+   13. ANIMATIONS
+   Entry animations for page elements
+   ============================================================ */
+
+/* Fade up animation - applied to elements as they scroll into view */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Elements with this class animate when .animated is added via JS */
+.animate-on-scroll {
+    opacity: 1;
+}
+
+.animate-on-scroll.animated {
+    animation: fadeUp 0.6s ease forwards;
+}
+
+/* Stagger animation delays for grid children */
+.animate-on-scroll:nth-child(2) { animation-delay: 0.1s; }
+.animate-on-scroll:nth-child(3) { animation-delay: 0.2s; }
+.animate-on-scroll:nth-child(4) { animation-delay: 0.3s; }
+
+/* ============================================================
+   14. RESPONSIVE STYLES
+   Mobile-first breakpoints
+   ============================================================ */
+
+/* Tablet: max 1024px */
+@media (max-width: 1024px) {
+
+    :root {
+        --section-padding: 80px 0;
+    }
+
+    .about__grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+
+    .event-details__grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    /* Unstick flyer on smaller screens */
+    .event-flyer {
+        position: static;
+        max-width: 480px;
+        margin: 0 auto;
+    }
+
+    .footer__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    .footer__brand {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Mobile: max 768px */
+@media (max-width: 768px) {
+
+    :root {
+        --section-padding: 64px 0;
+    }
+
+    /* Show mobile menu button */
+    .navbar__toggle {
+        display: flex;
+    }
+
+    /* Mobile navigation dropdown */
+    .navbar__links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--white);
+        flex-direction: column;
+        padding: 20px 24px;
+        gap: 20px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Shown when mobile menu is open (via JS) */
+    .navbar__links.open {
+        display: flex;
+    }
+
+    .navbar__link {
+        color: var(--gray-dark) !important;
+        font-size: 0.95rem;
+    }
+
+    /* Form: single column on mobile */
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .registration__card {
+        padding: 36px 24px;
+    }
+
+    .footer__grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .footer__bottom {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .admin-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-table {
+        font-size: 0.78rem;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 12px;
+    }
+
+    .countdown__grid {
+        gap: 16px;
+    }
+
+    .countdown__separator {
+        display: none;  /* Hide separators on mobile to save space */
+    }
+}
+
+/* Small mobile: max 480px */
+@media (max-width: 480px) {
+
+    .hero__quote {
+        font-size: 2.4rem;
+    }
+
+    .countdown__number {
+        font-size: 2.5rem;
+    }
+
+    .countdown__unit {
+        min-width: 70px;
+    }
+}
